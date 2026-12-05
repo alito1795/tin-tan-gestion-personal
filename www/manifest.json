@@ -1,0 +1,10 @@
+{
+  "name": "TIN TAN Gestión Personal",
+  "short_name": "TIN TAN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#102b52",
+  "description": "Gestión personal de trabajos de tintado de lunas"
+}

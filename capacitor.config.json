@@ -1,0 +1,6 @@
+{
+  "appId": "es.tintan.gestionpersonal",
+  "appName": "TIN TAN Gestión Personal",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

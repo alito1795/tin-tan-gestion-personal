@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b52">
+<meta name="description" content="Gestión personal de trabajos de tintado Tin Tan">
+<link rel="manifest" href="manifest.json">
+<title>TIN TAN · Gestión personal</title>
+<style>
+:root{--navy:#102b52;--navy2:#173b6d;--gold:#e5b64c;--bg:#f3f5f8;--ink:#172235;--muted:#667085;--line:#dce2ea;--white:#fff;--red:#b42318;--green:#167647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 18px}
+.brand{font-weight:900;letter-spacing:2px;font-size:23px}.sub{color:#d7e1ef;font-size:12px;margin-top:3px}
+main{max-width:900px;margin:auto;padding:15px 14px 90px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 15px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 5px;font-weight:700;color:var(--navy)}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #102b5208}
+h2{font-size:18px;margin:0 0 13px;color:var(--navy)}h3{font-size:15px;margin:16px 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#475467}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9c9df;border-color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui}
+.primary{background:var(--navy);color:#fff}.secondary{background:#e8edf4;color:var(--navy)}.danger{background:#fff0ee;color:var(--red)}
+.small{font-size:12px;color:var(--muted)}.price{font-weight:800;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}
+.tariff-group{margin-top:12px}.tariff-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf0f4;gap:12px}
+.record{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#fff}
+.record-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.record strong{color:var(--navy)}
+.tag{font-size:11px;background:#eef3f9;color:var(--navy);padding:4px 8px;border-radius:20px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}
+.notice{background:#fef7e7;border:1px solid #f4dfaa;border-radius:11px;padding:11px;font-size:12px;color:#7a5410;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs button{font-size:12px;padding:11px 3px}main{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">TIN TAN</div><div class="sub">GESTIÓN PERSONAL · TINTADO DE LUNAS</div></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="nuevo">Nuevo trabajo</button>
+<button data-tab="historial">Historial</button>
+<button data-tab="tarifas">Tarifas</button>
+</nav>
+
+<section id="nuevo" class="panel active">
+<div class="card">
+<h2>Registrar vehículo / trabajo</h2>
+<div class="grid">
+<div class="field full"><label for="owner">Nombre del propietario *</label><input id="owner" autocomplete="name" placeholder="Nombre y apellidos" required></div>
+<div class="field"><label for="make">Marca</label><input id="make" placeholder="Ej. Seat"></div>
+<div class="field"><label for="model">Modelo</label><input id="model" placeholder="Ej. León"></div>
+<div class="field"><label for="plate">Matrícula o bastidor *</label><input id="plate" placeholder="Matrícula / VIN" autocapitalize="characters" required></div>
+<div class="field"><label for="date">Fecha del trabajo *</label><input id="date" type="date" required></div>
+<div class="field"><label for="film">Tipo de lámina</label><input id="film" placeholder="Ej. Cerámica, carbón..."></div>
+<div class="field"><label for="shade">Tonalidad</label><input id="shade" placeholder="Ej. 5 %, 15 %, 20 %"></div>
+<div class="field"><label for="warranty">Años de garantía</label><input id="warranty" type="number" min="0" max="99" value="10"></div>
+<div class="field"><label for="certificate">N.º de certificado</label><input id="certificate" placeholder="Número de certificado"></div>
+<div class="field"><label for="delivery">N.º de albarán</label><input id="delivery" placeholder="Número de albarán"></div>
+<div class="field"><label for="category">Categoría de vehículo</label><select id="category">
+<option value="">Seleccionar</option><option>Turismos</option><option>SUV / Todoterreno</option><option>Berlina</option><option>Familiares</option><option>Furgonetas</option><option>Especial</option></select></div>
+<div class="field"><label for="size">Tamaño</label><select id="size"><option value="">Seleccionar</option><option>Pequeño</option><option>Compacto</option><option>Pequeña</option><option>Mediano</option><option>Mediana</option><option>Grande</option></select></div>
+<div class="field"><label for="basePrice">Precio base (€)</label><input id="basePrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label for="extras">Extras (€)</label><input id="extras" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="iva">IVA (%)</label><input id="iva" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="total">Total (€)</label><input id="total" type="text" readonly value="0,00 €"></div>
+<div class="field full"><label for="notes">Observaciones</label><textarea id="notes" rows="2" placeholder="Detalles del trabajo..."></textarea></div>
+</div>
+<div class="actions"><button class="primary" id="save">Guardar trabajo</button><button class="secondary" id="clear">Limpiar formulario</button></div>
+<p class="small">Los datos se guardan en este dispositivo. No se envían a ningún servidor.</p>
+</div>
+</section>
+
+<section id="historial" class="panel">
+<div class="card">
+<h2>Historial de trabajos</h2>
+<div class="field"><label for="search">Buscar por propietario, matrícula, bastidor, marca, modelo, certificado o albarán</label><input id="search" placeholder="Escribe para buscar..."></div>
+<div class="actions"><button class="secondary" id="export">Exportar copia CSV</button><button class="secondary" id="backup">Copia de seguridad JSON</button><button class="secondary" id="restoreBtn">Importar copia JSON</button><input id="restoreFile" type="file" accept="application/json" hidden></div>
+<div id="records"></div>
+</div>
+</section>
+
+<section id="tarifas" class="panel">
+<div class="card">
+<h2>Tarifas Tin Tan</h2><p class="small">Precios base en euros, IVA excluido. Puedes modificarlos y se guardarán en este dispositivo.</p>
+<div id="tariffList"></div>
+<div class="actions"><button class="primary" id="saveTariffs">Guardar tarifas</button><button class="secondary" id="resetTariffs">Restaurar tarifas iniciales</button></div>
+</div>
+<div class="card"><h2>Privacidad y almacenamiento</h2><p class="small">La aplicación funciona sin conexión después de instalarse. Los registros permanecen en el almacenamiento local del dispositivo. Exporta copias de seguridad periódicamente y guárdalas en un lugar seguro.</p></div>
+</section>
+<footer>TIN TAN · Gestión personal · Uso sin conexión</footer>
+</main>
+<script>
+const DEFAULT_TARIFFS=[
+["Turismos","Pequeño",80],["Turismos","Mediano",100],["Turismos","Grande",120],
+["SUV / Todoterreno","Compacto",90],["SUV / Todoterreno","Mediano",100],["SUV / Todoterreno","Grande",120],
+["Berlina","Mediana",120],["Berlina","Grande",130],
+["Familiares","Mediano",100],["Familiares","Grande",120],
+["Furgonetas","Pequeña",90],["Furgonetas","Mediana",100],["Furgonetas","Grande",130]
+];
+const $=id=>document.getElementById(id);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let jobs=read("tintan_jobs",[]), tariffs=read("tintan_tariffs",DEFAULT_TARIFFS);
+const today=()=>new Date().toISOString().slice(0,10);
+$("date").value=today();
+function money(n){return (Number(n)||0).toLocaleString("es-ES",{style:"currency",currency:"EUR"})}
+function total(){let base=Number($("basePrice").value)||0,extra=Number($("extras").value)||0,iva=Number($("iva").value)||0;$("total").value=money((base+extra)*(1+iva/100))}
+["basePrice","extras","iva"].forEach(id=>$(id).addEventListener("input",total));
+$("category").addEventListener("change",suggestPrice);$("size").addEventListener("change",suggestPrice);
+function suggestPrice(){let row=tariffs.find(t=>t[0]===$("category").value&&t[1].toLowerCase()===$("size").value.toLowerCase());if(row)$("basePrice").value=row[2];total()}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="historial")renderJobs();if(b.dataset.tab==="tarifas")renderTariffs()}));
+function clearForm(){["owner","make","model","plate","film","shade","certificate","delivery","category","size","basePrice","notes"].forEach(id=>$(id).value="");$("date").value=today();$("warranty").value=10;$("extras").value=0;$("iva").value=0;total()}
+$("clear").onclick=clearForm;
+$("save").onclick=()=>{let owner=$("owner").value.trim(),plate=$("plate").value.trim();if(!owner||!plate||!$("date").value){alert("Completa al menos propietario, matrícula o bastidor y fecha.");return}
+let base=Number($("basePrice").value)||0,extras=Number($("extras").value)||0,iva=Number($("iva").value)||0;
+let job={id:Date.now().toString(),owner,make:$("make").value.trim(),model:$("model").value.trim(),plate:plate.toUpperCase(),date:$("date").value,film:$("film").value.trim(),shade:$("shade").value.trim(),warranty:Number($("warranty").value)||0,certificate:$("certificate").value.trim(),delivery:$("delivery").value.trim(),category:$("category").value,size:$("size").value,base,extras,iva,total:(base+extras)*(1+iva/100),notes:$("notes").value.trim()};
+jobs.unshift(job);localStorage.setItem("tintan_jobs",JSON.stringify(jobs));alert("Trabajo guardado correctamente.");clearForm()};
+function renderJobs(){let q=$("search").value.toLowerCase().trim(),filtered=jobs.filter(j=>Object.values(j).join(" ").toLowerCase().includes(q));$("records").innerHTML=filtered.length?filtered.map(j=>`<article class="record"><div class="record-top"><div><strong>${esc(j.owner)}</strong><div>${esc([j.make,j.model].filter(Boolean).join(" "))}</div><div class="small">${esc(j.date)} · ${esc(j.plate)}</div></div><span class="tag">${money(j.total)}</span></div><p class="small">Lámina: ${esc(j.film||"—")} · Tonalidad: ${esc(j.shade||"—")} · Garantía: ${j.warranty} años</p><p class="small">Certificado: ${esc(j.certificate||"—")} · Albarán: ${esc(j.delivery||"—")}</p>${j.notes?`<p class="small">${esc(j.notes)}</p>`:""}<div class="actions"><button class="secondary" onclick="editJob('${j.id}')">Editar</button><button class="danger" onclick="deleteJob('${j.id}')">Borrar</button></div></article>`).join(""):'<div class="empty">No hay trabajos que coincidan con la búsqueda.</div>'}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("search").addEventListener("input",renderJobs);
+window.deleteJob=id=>{if(confirm("¿Borrar definitivamente este trabajo?")){jobs=jobs.filter(j=>j.id!==id);localStorage.setItem("tintan_jobs",JSON.stringify(jobs));renderJobs()}};
+window.editJob=id=>{let j=jobs.find(x=>x.id===id);if(!j)return;let map={owner:"owner",make:"make",model:"model",plate:"plate",date:"date",film:"film",shade:"shade",warranty:"warranty",certificate:"certificate",delivery:"delivery",category:"category",size:"size",base:"basePrice",extras:"extras",iva:"iva",notes:"notes"};Object.entries(map).forEach(([a,b])=>$(b).value=j[a]??"");jobs=jobs.filter(x=>x.id!==id);localStorage.setItem("tintan_jobs",JSON.stringify(jobs));total();document.querySelector('[data-tab="nuevo"]').click();window.scrollTo(0,0)};
+function renderTariffs(){$("tariffList").innerHTML=tariffs.map((t,i)=>`<div class="tariff-row"><span>${esc(t[0])} · ${esc(t[1])}</span><label class="price"><input aria-label="Precio ${esc(t[0])} ${esc(t[1])}" data-price="${i}" type="number" min="0" step=".01" value="${t[2]}" style="width:95px;padding:7px"> €</label></div>`).join("")}
+$("saveTariffs").onclick=()=>{document.querySelectorAll("[data-price]").forEach(x=>tariffs[Number(x.dataset.price)][2]=Number(x.value)||0);localStorage.setItem("tintan_tariffs",JSON.stringify(tariffs));alert("Tarifas guardadas.")};
+$("resetTariffs").onclick=()=>{if(confirm("¿Restaurar las tarifas iniciales?")){tariffs=DEFAULT_TARIFFS.map(x=>[...x]);localStorage.setItem("tintan_tariffs",JSON.stringify(tariffs));renderTariffs()}};
+$("export").onclick=()=>{let cols=["date","owner","make","model","plate","film","shade","warranty","certificate","delivery","category","size","base","extras","iva","total","notes"];let csv=[cols.join(";"),...jobs.map(j=>cols.map(k=>'"'+String(j[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\n");download("tin-tan-trabajos.csv","\ufeff"+csv,"text/csv")};
+$("backup").onclick=()=>download("tin-tan-copia.json",JSON.stringify({jobs,tariffs,created:new Date().toISOString()},null,2),"application/json");
+function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.jobs)||!Array.isArray(d.tariffs))throw Error();if(confirm("La importación sustituirá los registros y tarifas actuales. ¿Continuar?")){jobs=d.jobs;tariffs=d.tariffs;localStorage.setItem("tintan_jobs",JSON.stringify(jobs));localStorage.setItem("tintan_tariffs",JSON.stringify(tariffs));renderJobs();renderTariffs();alert("Copia restaurada.")}}catch{alert("El archivo no es una copia válida de Tin Tan.")}e.target.value=""};
+renderTariffs();total();
+if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
